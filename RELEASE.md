@@ -29,7 +29,7 @@ python -B -X utf8 package_release.py dist/SP-AI-v1-win64.zip --tools dist/tools
 
 ## 测试
 
-将安装包解压后安装到单独的测试游戏目录。以下测试要求默认三个功能都开启。请勿指向日常使用的游戏。测试会创建独立对局和本地日志。以下示例使用免配置版安装后的 Node.js。
+将安装包解压后安装到单独的测试游戏目录。按默认选项安装，保留两项机制修正并关闭真人记录。测试会验证当前安装的记录模块和开关一致。仅在专用采集环境安装时显式传入 `--recorder`。请勿指向日常使用的游戏。测试会创建独立对局和本地日志。以下示例使用免配置版安装后的 Node.js。
 
 ```powershell
 $env:AI_TEST_GAME = (Resolve-Path "..\test-game").Path

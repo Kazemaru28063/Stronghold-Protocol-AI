@@ -324,22 +324,23 @@ def install_tools(dest, stage=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="卫戍协议 0.2.4 独立 AI v1 安装与回退。默认启用三个可选功能。")
+    parser = argparse.ArgumentParser(description="卫戍协议 0.2.4 独立 AI v1 安装与回退。默认启用两项机制修正，真人记录默认关闭。")
     parser.add_argument("target", type=Path, nargs="?", help="含 package.json 和 MANIFEST.json 的游戏根目录")
     action = parser.add_mutually_exclusive_group()
     for name, help_text in (("disable", "停用插件入口"), ("enable", "恢复插件入口"),
                             ("rollback", "切换到上一个版本，首次安装则停用"), ("check", "仅验证兼容性")):
         action.add_argument("--" + name, dest="action", action="store_const", const=name, help=help_text)
     parser.add_argument("--python", help="运行模型的 Python 可执行文件，首次安装默认 python")
-    parser.add_argument("--no-recorder", dest="recorder", action="store_false", help="不安装真人开战记录器")
+    parser.add_argument("--recorder", action=argparse.BooleanOptionalAction, default=None,
+                        help="显式安装并启用真人开战记录器，默认关闭")
     parser.add_argument("--no-pool", dest="pool", action="store_false", help="不安装缪尔赛思产物库存修正")
     parser.add_argument("--no-reflect", dest="reflect", action="store_false", help="不安装碎铳之簧反伤修正")
     args = parser.parse_args()
     target = (args.target or pick_game()).expanduser().resolve(strict=True)
     addon = plain(target / "ai-v1")
-    features = {key: getattr(args, key) for key in ("recorder", "pool", "reflect")}
+    features = {"recorder": args.recorder is True, "pool": args.pool, "reflect": args.reflect}
     if args.action in ("rollback", "enable", "disable"):
-        if args.python or not all(features.values()):
+        if args.python or args.recorder is not None or not args.pool or not args.reflect:
             parser.error("切换版本时不能修改安装选项")
         return switch(addon, args.action)
     bundle = Path(__file__).resolve().with_name("solo-v1.zip")

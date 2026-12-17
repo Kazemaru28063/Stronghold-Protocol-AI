@@ -10,6 +10,10 @@ process.env.HOST='127.0.0.1';
 const srv=await start(stage,plugins,{...cfg,...m.features});
 try{
  assert.equal(srv.host,'127.0.0.1');
+ const recording=m.features.recorder===true;
+ assert.equal(fs.existsSync(path.join(stage,'server/humanBattleRecorder.js')),recording);
+ assert.equal(Boolean(srv.humanBattleRecorder),recording);
+ console.log('PASS human recording',recording?'opt-in':'disabled');
  const get=async route=>{const response=await fetch(srv.url+route);assert(response.ok,route+' '+response.status);return response.text()};
  assert.match(await get('/'),/html/i);
  await get('/healthz');

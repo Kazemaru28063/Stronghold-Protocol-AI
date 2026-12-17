@@ -16,7 +16,7 @@ export async function start(gameRoot,addonRoot,config={}) {
     MatchClass:createPluginMatch(Match,addonRoot,{validateC2S}),
     port:config.port,host:config.host,
     packsDir:path.resolve(addonRoot,'../packs'),
-    humanRecording:config.recorder!==false,humanRecordingDir:path.join(addonRoot,'records')
+    humanRecording:config.recorder===true,humanRecordingDir:path.join(addonRoot,'records')
   });
   console.log('卫戍协议 AI V1 '+spec.version.slice(0,12)+' · '+app.url);
   const shutdown=async()=>{await app.close();process.exit(0)};
