@@ -1,0 +1,51 @@
+name: 问题反馈
+description: 报告安装、联机、AI 队友或一键重布的问题
+title: "[反馈] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请隐藏同盟密钥、网络地址、个人路径和玩家信息。无需上传游戏本体、真人记录或完整日志。
+  - type: dropdown
+    id: feature
+    attributes:
+      label: 出问题的环节
+      options:
+        - 安装或启动
+        - 连接或房间
+        - AI 队友
+        - 一键 AI 重布
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 游戏版本、插件版本和系统
+      placeholder: Stronghold Protocol v0.2.4，插件 v1.0.0，Windows 11 x64
+    validations:
+      required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: 安装方式
+      options:
+        - Windows 免配置版
+        - 轻量版
+        - 自行构建
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何复现
+      description: 对局问题请写明玩法、回合、单人或联机，以及发生问题前的操作。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 你期待什么，实际发生了什么？
+      description: 可附上去掉隐私信息的报错片段或截图。
+    validations:
+      required: true
