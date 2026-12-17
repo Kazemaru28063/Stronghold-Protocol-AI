@@ -1,0 +1,28 @@
+{
+  "kind": "stronghold.user-self-select-memory",
+  "v": 1,
+  "entries": [
+    {
+      "shopTier": 5,
+      "slot": 1,
+      "charId": "char_1050_chen3",
+      "name": "赤刃明霄陈",
+      "skillIndex": 2,
+      "moduleId": "uniequip_002_chen3",
+      "potential": 6,
+      "phase": 2,
+      "level": 60
+    },
+    {
+      "shopTier": 5,
+      "slot": 2,
+      "charId": "char_4231_clemnt",
+      "name": "克莱门莎",
+      "skillIndex": 1,
+      "moduleId": null,
+      "potential": 6,
+      "phase": 2,
+      "level": 60
+    }
+  ]
+}

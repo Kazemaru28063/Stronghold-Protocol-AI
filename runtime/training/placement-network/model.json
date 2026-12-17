@@ -1,0 +1,9 @@
+{
+  "productionPolicy": "provisional; rule fallback retained",
+  "parameters": 173973,
+  "sha256": "263c2c2bbf65ce3cd627054e627691169d682dcc6341259893776055f0b4f2d2",
+  "version": "neural-placement-1.2",
+  "modes": 4,
+  "sourceModel": "direct-large-w48-strong-best",
+  "supported": "normal-field offline teacher"
+}
